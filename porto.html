@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafi Amanda Wardhana — Portofolio Pribadi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        darkbg: '#070b14',
+                        emeraldAccent: '#10b981',
+                        cyanAccent: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070b14;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        /* Latar Belakang Grid Teknik Halus */
+        .bg-engineering-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.045) 1px, transparent 1px);
+        }
+        /* Kartu Glassmorphism */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(16, 185, 129, 0.38);
+            box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.18);
+        }
+        /* Teks Gradien */
+        .text-gradient-brand {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Animasi Perpindahan Halaman (Multi-View SPA) */
+        .page-view {
+            display: none;
+            animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Indikator Menu Aktif */
+        .nav-item.active {
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        #toast-box {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-engineering-grid min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Cahaya Ambient Latar Belakang -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+    <div class="fixed bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+
+    <!-- HEADER & NAVIGASI 5 HALAMAN TERPISAH (TANPA LOGO/SUBJUDUL) -->
+    <header class="sticky top-0 z-50 bg-[#070b14]/85 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-end md:justify-center h-16">
+                <!-- Menu Desktop Terpusat (5 Tab Halaman) -->
+                <nav class="hidden md:flex items-center space-x-2" aria-label="Navigasi Utama">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-item active px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Beranda
+                    </button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-item px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Tentang Saya
+                    </button>
+                    <button onclick="navigateTo('skills')" data-nav="skills" class="nav-item px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Keahlian
+                    </button>
+                    <button onclick="navigateTo('projects')" data-nav="projects" class="nav-item px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Proyek
+                    </button>
+                    <button onclick="navigateTo('contact')" data-nav="contact" class="nav-item px-4 py-2 rounded-xl border border-transparent text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                        Kontak
+                    </button>
+                </nav>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-toggle" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-emerald-400 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="icon-hamburger" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path id="icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-dropdown" class="hidden md:hidden bg-[#0c1220] border-b border-white/10 px-4 pt-2 pb-4 space-y-1.5">
+            <button onclick="navigateTo('home')" data-nav="home" class="nav-item active w-full text-left px-4 py-3 rounded-xl border border-transparent text-sm font-semibold text-slate-300">Beranda</button>
+            <button onclick="navigateTo('about')" data-nav="about" class="nav-item w-full text-left px-4 py-3 rounded-xl border border-transparent text-sm font-semibold text-slate-300">Tentang Saya</button>
+            <button onclick="navigateTo('skills')" data-nav="skills" class="nav-item w-full text-left px-4 py-3 rounded-xl border border-transparent text-sm font-semibold text-slate-300">Keahlian</button>
+            <button onclick="navigateTo('projects')" data-nav="projects" class="nav-item w-full text-left px-4 py-3 rounded-xl border border-transparent text-sm font-semibold text-slate-300">Proyek</button>
+            <button onclick="navigateTo('contact')" data-nav="contact" class="nav-item w-full text-left px-4 py-3 rounded-xl border border-transparent text-sm font-semibold text-slate-300">Kontak</button>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA (5 HALAMAN/SLIDE BERDIRI SENDIRI) -->
+    <main class="flex-grow flex flex-col justify-center">
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 1: BERANDA (HOME) - TATA LETAK TERPUSAT             -->
+        <!-- ========================================================= -->
+        <section id="view-home" class="page-view active max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24">
+            <div class="flex flex-col items-center text-center space-y-8">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+                    Halo, saya <span class="text-gradient-brand">Rafi Amanda Wardhana</span>
+                </h1>
+
+                <!-- Lencana Terpusat: 🦋 this action will have consequences 🦋 -->
+                <div class="inline-flex items-center space-x-3 px-6 py-3.5 rounded-2xl bg-slate-900/85 border border-emerald-500/30 shadow-lg shadow-emerald-500/10">
+                    <span class="text-lg sm:text-xl select-none" aria-hidden="true">🦋</span>
+                    <p class="font-mono text-base sm:text-xl lg:text-2xl font-semibold tracking-wide text-slate-100">
+                        this action will have consequences
+                    </p>
+                    <span class="text-lg sm:text-xl select-none" aria-hidden="true">🦋</span>
+                </div>
+
+                <!-- Dua Tombol Aksi Utama -->
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                    <button onclick="navigateTo('about')" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all flex items-center space-x-2">
+                        <span>Kisah Perjalanan Saya</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                    <button onclick="navigateTo('projects')" class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all">
+                        Lihat Proyek
+                    </button>
+                </div>
+
+                <!-- Akses Cepat Aplikasi Media Sosial -->
+                <div class="w-full pt-8 border-t border-white/10">
+                    <p class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-4">
+                        Buka Langsung Aplikasi Sosial Media Saya:
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <!-- Instagram (@fiikullbett_) -->
+                        <button onclick="openSocialApp('instagram://user?username=fiikullbett_', 'https://www.instagram.com/fiikullbett_/', 'Instagram')"
+                           class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 hover:border-pink-400/50 hover:bg-pink-500/10 text-slate-200 hover:text-pink-300 transition-all group">
+                            <svg class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <span class="text-xs sm:text-sm font-mono">@fiikullbett_</span>
+                        </button>
+
+                        <!-- TikTok (@panggilfii) -->
+                        <button onclick="openSocialApp('snssdk1233://user/profile/@panggilfii', 'https://www.tiktok.com/@panggilfii', 'TikTok')"
+                           class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-500/10 text-slate-200 hover:text-cyan-300 transition-all group">
+                            <svg class="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            <span class="text-xs sm:text-sm font-mono">@panggilfii</span>
+                        </button>
+
+                        <!-- LinkedIn (rafiamanda) -->
+                        <button onclick="openSocialApp('linkedin://in/rafiamanda', 'https://www.linkedin.com/in/rafiamanda/', 'LinkedIn')"
+                           class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 hover:border-sky-400/50 hover:bg-sky-500/10 text-slate-200 hover:text-sky-300 transition-all group">
+                            <svg class="w-4 h-4 text-sky-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            <span class="text-xs sm:text-sm font-mono">rafiamanda</span>
+                        </button>
+
+                        <!-- GitHub (Rafiamanda1) -->
+                        <button onclick="openSocialApp('github://github.com/Rafiamanda1', 'https://github.com/Rafiamanda1', 'GitHub')"
+                           class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 hover:border-emerald-400/50 hover:bg-emerald-500/10 text-slate-200 hover:text-emerald-300 transition-all group">
+                            <svg class="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                            <span class="text-xs sm:text-sm font-mono">Rafiamanda1</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 2: TENTANG SAYA (ABOUT) - KOLASE TUGU ITB 6 SELEKSI -->
+        <!-- ========================================================= -->
+        <section id="view-about" class="page-view max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="mb-8">
+                <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">01 // Tentang Saya &amp; Perjalanan 2025–2026</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Bukan Tentang Seberapa Sering Terhenti, Melainkan Bagaimana Terus Melangkah.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Kolom Kiri: Visual Kolase 6 Seleksi di Monumen Tugu ITB (Tanpa tombol upload & tanpa tulisan 'leaving you') -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-2xl p-4 relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-400 to-amber-400"></div>
+                        
+                        <div class="relative rounded-xl overflow-hidden bg-zinc-950 border border-white/15 w-full">
+                            <svg viewBox="0 0 600 840" class="w-full h-auto block select-none" role="img" aria-label="Kolase Monumen Institut Teknologi Bandung dengan 6 Pengumuman Seleksi SNBP 2025, UTBK SNBT 2025, IUP ITB 2025, SM-ITB 2025, UTBK SNBT 2026, dan SSU ITB 2026">
+                                <defs>
+                                    <linearGradient id="skyBW" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3f3f46"/>
+                                        <stop offset="55%" stop-color="#71717a"/>
+                                        <stop offset="100%" stop-color="#27272a"/>
+                                    </linearGradient>
+                                    <linearGradient id="monumentStone" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#52525b"/>
+                                        <stop offset="35%" stop-color="#8e8e93"/>
+                                        <stop offset="70%" stop-color="#636366"/>
+                                        <stop offset="100%" stop-color="#3a3a3c"/>
+                                    </linearGradient>
+                                    <linearGradient id="roadBW" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3f3f46"/>
+                                        <stop offset="100%" stop-color="#18181b"/>
+                                    </linearGradient>
+                                    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+                                        <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.6"/>
+                                    </filter>
+                                </defs>
+
+                                <!-- Latar Langit & Pepohonan Kampus Hitam Putih -->
+                                <rect width="600" height="840" fill="url(#skyBW)"/>
+                                <path d="M475,80 L520,230 L500,230 L540,370 L515,370 L555,520 L415,520 L450,370 L430,370 L465,230 L445,230 Z" fill="#27272a" opacity="0.85"/>
+                                <circle cx="95" cy="440" r="95" fill="#27272a" opacity="0.8"/>
+                                <circle cx="195" cy="465" r="75" fill="#3f3f46" opacity="0.75"/>
+                                <circle cx="385" cy="470" r="80" fill="#27272a" opacity="0.8"/>
+
+                                <!-- Jalan Aspal & Trotoar Melingkar -->
+                                <rect x="0" y="550" width="600" height="290" fill="url(#roadBW)"/>
+                                <ellipse cx="300" cy="725" rx="235" ry="72" fill="#27272a" stroke="#a1a1aa" stroke-width="4"/>
+                                <ellipse cx="300" cy="725" rx="215" ry="62" fill="#3f3f46" stroke="#71717a" stroke-width="2"/>
+
+                                <!-- Tiang Bendera di Tengah Monumen -->
+                                <rect x="292" y="0" width="16" height="510" fill="#a1a1aa"/>
+                                <rect x="296" y="0" width="5" height="510" fill="#d4d4d8"/>
+
+                                <!-- Dasar & Badan Tugu/Monumen ITB -->
+                                <rect x="175" y="655" width="250" height="70" rx="8" fill="#3f3f46" stroke="#27272a" stroke-width="2"/>
+                                <rect x="148" y="525" width="304" height="135" rx="14" fill="url(#monumentStone)" stroke="#3f3f46" stroke-width="2"/>
+                                <rect x="165" y="512" width="270" height="16" rx="6" fill="#71717a"/>
+
+                                <!-- Plakat Ganesha di Tengah Tugu -->
+                                <rect x="275" y="538" width="50" height="58" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="2"/>
+                                <circle cx="300" cy="562" r="11" fill="#71717a"/>
+                                <path d="M287,586 Q300,571 313,586" fill="#71717a"/>
+
+                                <!-- Tulisan Timbul pada Batu Monumen -->
+                                <text x="300" y="628" text-anchor="middle" fill="#27272a" font-family="serif" font-weight="bold" font-size="18.5" letter-spacing="1.2">INSTITUT TEKNOLOGI BANDUNG</text>
+                                <text x="299" y="627" text-anchor="middle" fill="#a1a1aa" font-family="serif" font-weight="bold" font-size="18.5" letter-spacing="1.2" opacity="0.65">INSTITUT TEKNOLOGI BANDUNG</text>
+
+                                <!-- BARIS 1 KIRI: 1) SNBP 2025 -->
+                                <g transform="translate(20, 22)" filter="url(#cardShadow)">
+                                    <rect width="272" height="126" rx="6" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+                                    <rect width="272" height="38" rx="6" fill="#3f3f46"/>
+                                    <text x="12" y="17" fill="#f4f4f5" font-family="sans-serif" font-weight="800" font-size="9">TIDAK LULUS SELEKSI</text>
+                                    <text x="12" y="29" fill="#e4e4e7" font-family="sans-serif" font-weight="800" font-size="9">SNBP 2025</text>
+                                    <text x="12" y="56" fill="#a1a1aa" font-family="monospace" font-size="7.5">SELEKSI NASIONAL BERDASARKAN PRESTASI</text>
+                                    <text x="12" y="74" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="12">RAFI AMANDA WARDHANA</text>
+                                    <text x="12" y="96" fill="#a1a1aa" font-family="sans-serif" font-size="7.5">Tanggal Lahir: <tspan fill="#e4e4e7" font-weight="700">21/06/2007</tspan></text>
+                                    <text x="12" y="110" fill="#a1a1aa" font-family="sans-serif" font-size="7.5">Domisili: <tspan fill="#e4e4e7" font-weight="700">Kab. Bekasi, Jawa Barat</tspan></text>
+                                </g>
+
+                                <!-- BARIS 1 KANAN: 2) UTBK / SNBT 2025 -->
+                                <g transform="translate(308, 22)" filter="url(#cardShadow)">
+                                    <rect width="272" height="126" rx="6" fill="#52525b" stroke="#71717a" stroke-width="1.5"/>
+                                    <circle cx="28" cy="26" r="11" fill="#27272a" stroke="#e4e4e7" stroke-width="1.5"/>
+                                    <text x="46" y="30" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="13">SNPMB 2025</text>
+                                    <text x="136" y="54" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-weight="700" font-size="8">PENGUMUMAN HASIL UTBK / SNBT 2025</text>
+                                    <text x="136" y="71" text-anchor="middle" fill="#e4e4e7" font-family="sans-serif" font-size="7.5">SNPMB - TIDAK LULUS SELEKSI SNBT 2025</text>
+                                    <text x="136" y="93" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="8.8">JANGAN PUTUS ASA DAN TETAP SEMANGAT!</text>
+                                    <rect x="20" y="104" width="232" height="12" rx="3" fill="#3f3f46"/>
+                                </g>
+
+                                <!-- BARIS 2 KIRI: 3) IUP ITB 2025 -->
+                                <g transform="translate(20, 162)" filter="url(#cardShadow)">
+                                    <rect width="272" height="122" rx="6" fill="#18181b" stroke="#71717a" stroke-width="1.5"/>
+                                    <rect width="272" height="32" rx="6" fill="#27272a"/>
+                                    <text x="12" y="20" fill="#e4e4e7" font-family="sans-serif" font-weight="800" font-size="9.5">IUP ITB 2025 — ADMISSION RESULT</text>
+                                    <text x="136" y="52" text-anchor="middle" fill="#a1a1aa" font-family="sans-serif" font-size="7.6">INTERNATIONAL UNDERGRADUATE PROGRAM 2025</text>
+                                    <text x="136" y="73" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-weight="800" font-size="13">TIDAK LULUS SELEKSI</text>
+                                    <text x="136" y="92" text-anchor="middle" fill="#a1a1aa" font-family="sans-serif" font-size="7.5">Rafi Amanda Wardhana • Jalur Internasional 2025</text>
+                                    <rect x="20" y="102" width="232" height="10" rx="3" fill="#27272a"/>
+                                </g>
+
+                                <!-- BARIS 2 KANAN: 4) SM-ITB 2025 -->
+                                <g transform="translate(308, 162)" filter="url(#cardShadow)">
+                                    <rect width="272" height="122" rx="6" fill="#e4e4e7" stroke="#a1a1aa" stroke-width="1.5"/>
+                                    <text x="136" y="24" text-anchor="middle" fill="#3f3f46" font-family="sans-serif" font-weight="700" font-size="8.5">SELEKSI MANDIRI ITB 2025</text>
+                                    <text x="136" y="44" text-anchor="middle" fill="#18181b" font-family="sans-serif" font-weight="800" font-size="14.5">TIDAK LULUS</text>
+                                    <text x="136" y="61" text-anchor="middle" fill="#3f3f46" font-family="sans-serif" font-weight="700" font-size="8.8">pada Seleksi Mandiri ITB (SM-ITB) 2025</text>
+                                    <text x="136" y="80" text-anchor="middle" fill="#52525b" font-family="sans-serif" font-size="7">Terima kasih sudah berjuang sejauh ini.</text>
+                                    <text x="136" y="92" text-anchor="middle" fill="#52525b" font-family="sans-serif" font-size="7">Jadikan pijakan untuk bangkit dan melangkah maju.</text>
+                                </g>
+
+                                <!-- BARIS 3 KIRI: 5) UTBK / SNBT 2026 -->
+                                <g transform="translate(20, 298)" filter="url(#cardShadow)">
+                                    <rect width="272" height="122" rx="6" fill="#3f3f46" stroke="#a1a1aa" stroke-width="1.5"/>
+                                    <circle cx="28" cy="25" r="10" fill="#18181b" stroke="#f4f4f5" stroke-width="1.5"/>
+                                    <text x="45" y="29" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="12.5">SNPMB 2026</text>
+                                    <text x="136" y="52" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-weight="700" font-size="8">SNPMB - HASIL SELEKSI SNBT 2026</text>
+                                    <text x="136" y="71" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="12.5">TIDAK LULUS SELEKSI</text>
+                                    <text x="136" y="90" text-anchor="middle" fill="#d4d4d8" font-family="sans-serif" font-size="7.5">RAFI AMANDA WARDHANA • UTBK / SNBT 2026</text>
+                                    <rect x="20" y="100" width="232" height="11" rx="3" fill="#27272a"/>
+                                </g>
+
+                                <!-- BARIS 3 KANAN: 6) SSU ITB 2026 -->
+                                <g transform="translate(308, 298)" filter="url(#cardShadow)">
+                                    <rect width="272" height="122" rx="6" fill="#d4d4d8" stroke="#71717a" stroke-width="1.5"/>
+                                    <rect width="272" height="30" rx="6" fill="#27272a"/>
+                                    <text x="136" y="19" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-weight="800" font-size="9">SELEKSI SISWA UNGGUL ITB 2026</text>
+                                    <text x="136" y="52" text-anchor="middle" fill="#27272a" font-family="sans-serif" font-weight="700" font-size="8.3">Pengumuman SSU ITB 2026:</text>
+                                    <text x="136" y="74" text-anchor="middle" fill="#18181b" font-family="sans-serif" font-weight="800" font-size="14.5">TIDAK LULUS</text>
+                                    <text x="136" y="94" text-anchor="middle" fill="#3f3f46" font-family="sans-serif" font-weight="600" font-size="7.8">Rafi Amanda Wardhana • SSU ITB 2026</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Keterangan Kolase -->
+                        <div class="mt-3.5 pt-3 border-t border-white/10 space-y-2">
+                            <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[10px]">
+                                SNBP • SNBT • IUP • SM-ITB • SSU ITB (2025–2026)
+                            </span>
+                            <p class="text-xs text-slate-400 font-mono leading-relaxed">
+                                Monumen Institut Teknologi Bandung — Enam pintu seleksi (2025–2026) yang mengajarkan makna kesabaran, ketetapan takdir, dan keteguhan langkah.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Narasi Reflektif & 3 Kartu Filosofi Hidup -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 sm:p-8 space-y-5">
+                        <h3 class="text-2xl font-bold text-white leading-snug">
+                            Enam Gerbang Seleksi yang Mengajarkan Arti <span class="text-emerald-400">Keteguhan</span> &amp; <span class="text-cyan-400">Ketetapan</span>
+                        </h3>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Kolase di samping menyimpan rekam jejak dua tahun perjuangan paling berharga dalam hidup saya menuju <span class="text-white font-semibold">Institut Teknologi Bandung (ITB)</span>. Enam kali saya mengetuk gerbang seleksi dengan segenap doa dan ikhtiar terbaik: dimulai dari <span class="text-slate-200 font-medium">SNBP 2025</span>, <span class="text-slate-200 font-medium">UTBK / SNBT 2025</span>, <span class="text-slate-200 font-medium">IUP ITB 2025</span>, dan <span class="text-slate-200 font-medium">SM-ITB 2025</span>, hingga kembali berdiri tegak mencoba pada <span class="text-cyan-300 font-medium">UTBK / SNBT 2026</span> serta <span class="text-cyan-300 font-medium">SSU ITB 2026</span>.
+                        </p>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Dari enam hasil yang belum terbuka itu, saya belajar bahwa setiap penolakan bukanlah akhir dari mimpi, melainkan pengalihan arah menuju jalan yang lebih selaras dengan takdir terbaik. Waktu, kesabaran, dan ketekunan tidak pernah mengkhianati proses seseorang yang terus berikhtiar.
+                        </p>
+
+                        <!-- Paragraf Penutup Reflektif -->
+                        <div class="p-4 rounded-xl bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-transparent border-l-2 border-emerald-400">
+                            <p class="text-slate-200 text-sm sm:text-base italic leading-relaxed">
+                                "Langit tidak pernah salah menghitung waktu terbitnya fajar, dan semesta tidak pernah keliru menuntun langkah hamba-Nya yang bersungguh-sungguh. Apa yang tertunda bukanlah yang hilang, melainkan sedang disiapkan pada orbit terbaiknya."
+                            </p>
+                        </div>
+
+                        <!-- 3 Kartu Filosofi Hidup: Al-Baqarah 216, Yasin 40, dan Sanskerta -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-2">
+                            <!-- Kartu 1: QS. Al-Baqarah : 216 -->
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-500/25 flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-mono text-emerald-400 font-semibold">01 • QS. Al-Baqarah : 216</div>
+                                    <p class="text-xs sm:text-sm font-semibold text-white italic mt-2 leading-relaxed">
+                                        "Boleh jadi kamu membenci sesuatu, padahal itu amat baik bagimu..."
+                                    </p>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-white/10 leading-relaxed">
+                                    Ketetapan &amp; Hikmah: Setiap pintu yang tertutup adalah bentuk penjagaan Ilahi yang mengarahkan langkah menuju jalan yang jauh lebih tepat.
+                                </p>
+                            </div>
+
+                            <!-- Kartu 2: QS. Yasin : 40 -->
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/25 flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-mono text-cyan-400 font-semibold">02 • QS. Yasin : 40</div>
+                                    <p class="text-xs sm:text-sm font-semibold text-white italic mt-2 leading-relaxed">
+                                        "Masing-masing beredar pada garis edarnya."
+                                    </p>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-white/10 leading-relaxed">
+                                    Orbit &amp; Waktu yang Tepat: Setiap manusia bergerak pada garis edar dan waktunya masing-masing—tidak terlalu cepat, dan tidak pernah terlambat.
+                                </p>
+                            </div>
+
+                            <!-- Kartu 3: Filosofi Sanskerta • Dhriti & Karma -->
+                            <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/25 flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-mono text-amber-400 font-semibold">03 • Filosofi Sanskerta</div>
+                                    <p class="text-xs font-semibold text-amber-200 mt-2 leading-relaxed">
+                                        न हि ज्ञानेन सदृशं पवित्रमिह विद्यते
+                                    </p>
+                                    <div class="text-[11px] font-mono text-white font-bold mt-1">Dhriti &amp; Karma • Keteguhan Batin</div>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-3 pt-2.5 border-t border-white/10 leading-relaxed">
+                                    Keteguhan jiwa dalam menunaikan kewajiban dan menuntut ilmu dengan sepenuh hati tanpa goyah oleh hasil akhir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 3: KEAHLIAN (SKILLS) & 8 SERTIFIKASI TERVERIFIKASI  -->
+        <!-- ========================================================= -->
+        <section id="view-skills" class="page-view max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="mb-8">
+                <span class="text-cyan-400 font-mono text-xs uppercase tracking-widest">02 // Kompetensi Teknis</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Keahlian &amp; Sertifikasi Terverifikasi</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    Kombinasi kemampuan pemrograman perangkat lunak, perancangan sistem digital &amp; mikrokontroler, pengukuran listrik, serta alur kerja rekayasa.
+                </p>
+            </div>
+
+            <!-- 4 Kategori Keahlian Teknis -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+                <!-- Kategori 1 -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Pemrograman &amp; Perangkat Lunak</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-emerald-300 font-mono text-xs">Bahasa C</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-emerald-300 font-mono text-xs">Python</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Assembly 8086</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Algoritma &amp; Struktur Data</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 2 -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Sistem Digital &amp; Perangkat Keras</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-cyan-300 font-mono text-xs">VHDL</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-cyan-300 font-mono text-xs">Intel Quartus Prime</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Sensor &amp; Aktuator (BME280)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Mikrokontroler &amp; I2C</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 3 -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Energi &amp; Pengukuran Listrik</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-emerald-300 font-mono text-xs">Metrologi &amp; Pengujian kWh Meter</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-emerald-300 font-mono text-xs">Analisis Rangkaian Listrik</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Falstad &amp; Tinkercad</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Kajian Panas Bumi / Geothermal</span>
+                    </div>
+                </div>
+
+                <!-- Kategori 4 -->
+                <div class="glass-panel rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Alat &amp; Alur Kerja Rekayasa</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-cyan-300 font-mono text-xs">Git &amp; GitHub</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-cyan-300 font-mono text-xs">VS Code</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Figma</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-slate-200 font-mono text-xs">Enterprise Design Thinking</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Sertifikasi & Pelatihan Terverifikasi (8 Item + Link LinkedIn di Pojok Kanan) -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <h3 class="text-xl font-bold text-white flex items-center space-x-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span>Sertifikasi &amp; Pelatihan Terverifikasi</span>
+                    </h3>
+
+                    <!-- Tombol Link Langsung ke LinkedIn di Pojok Kanan Atas -->
+                    <button onclick="openSocialApp('linkedin://in/rafiamanda', 'https://www.linkedin.com/in/rafiamanda/', 'LinkedIn')"
+                            class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 hover:text-white font-mono text-xs font-semibold transition-all self-start sm:self-auto">
+                        <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        <span>Profil LinkedIn • in/rafiamanda ↗</span>
+                    </button>
+                </div>
+
+                <!-- Grid 8 Sertifikat Berurutan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 1 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold mb-2.5">01</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Enterprise Design Thinking Practitioner</h4>
+                        </div>
+                        <p class="text-xs text-emerald-400 font-mono mt-3 pt-2.5 border-t border-white/5">IBM</p>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-cyan-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 font-mono text-xs font-bold mb-2.5">02</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Pelatihan Metrologi &amp; Pengujian kWh Meter</h4>
+                        </div>
+                        <p class="text-xs text-cyan-400 font-mono mt-3 pt-2.5 border-t border-white/5">Kementerian Perdagangan RI (Kemendag)</p>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold mb-2.5">03</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Getting Started with Generative AI</h4>
+                        </div>
+                        <p class="text-xs text-emerald-400 font-mono mt-3 pt-2.5 border-t border-white/5">IBM</p>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-cyan-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 font-mono text-xs font-bold mb-2.5">04</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Memulai Pemrograman dengan C</h4>
+                        </div>
+                        <p class="text-xs text-cyan-400 font-mono mt-3 pt-2.5 border-t border-white/5">Dicoding Indonesia</p>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold mb-2.5">05</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Python Essentials 1</h4>
+                        </div>
+                        <p class="text-xs text-emerald-400 font-mono mt-3 pt-2.5 border-t border-white/5">Cisco Networking Academy</p>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-cyan-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 font-mono text-xs font-bold mb-2.5">06</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Web 3.0 &amp; Blockchain Technology</h4>
+                        </div>
+                        <p class="text-xs text-cyan-400 font-mono mt-3 pt-2.5 border-t border-white/5">MySkill</p>
+                    </div>
+
+                    <!-- 7 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-emerald-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold mb-2.5">07</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Introduction to IoT</h4>
+                        </div>
+                        <p class="text-xs text-emerald-400 font-mono mt-3 pt-2.5 border-t border-white/5">MySkill</p>
+                    </div>
+
+                    <!-- 8 -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 hover:border-cyan-500/35 transition-all flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 font-mono text-xs font-bold mb-2.5">08</span>
+                            <h4 class="text-sm font-bold text-white leading-snug">Sensors &amp; Actuator</h4>
+                        </div>
+                        <p class="text-xs text-cyan-400 font-mono mt-3 pt-2.5 border-t border-white/5">MySkill</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 4: PROYEK (PROJECT) DENGAN FILTER INTERAKTIF        -->
+        <!-- ========================================================= -->
+        <section id="view-projects" class="page-view max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">03 // Portofolio Karya</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Proyek &amp; Riset Teknik</h2>
+                </div>
+
+                <!-- Filter Kategori Interaktif -->
+                <div class="flex flex-wrap gap-2" id="project-filter-bar">
+                    <button onclick="filterProjects('all', this)" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-500 text-slate-950 transition-all">
+                        Semua Proyek
+                    </button>
+                    <button onclick="filterProjects('iot', this)" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-slate-300 transition-all">
+                        Perangkat Lunak &amp; IoT
+                    </button>
+                    <button onclick="filterProjects('hardware', this)" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-slate-300 transition-all">
+                        Sistem Digital &amp; Hardware
+                    </button>
+                    <button onclick="filterProjects('energy', this)" class="proj-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-slate-300 transition-all">
+                        Energi &amp; Fisika
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid 6 Kartu Proyek Konkret -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Proyek 1: Pemantauan Suhu, Tekanan & Kelembapan Sensor BME280 (Fisika) -->
+                <article class="project-item glass-panel rounded-2xl p-6 flex flex-col justify-between border-emerald-500/25" data-cat="iot energy">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs">IoT &amp; Fisika</span>
+                            <span class="text-xs font-mono text-cyan-400">I2C • BME280</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Pemantauan Suhu, Tekanan &amp; Kelembapan Sensor BME280 (Fisika)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Implementasi sensor lingkungan digital Bosch BME280 melalui komunikasi I2C dan antarmuka monitoring numerik real-time untuk mengukur suhu ambient (°C), tekanan barometrik (hPa), dan kelembapan relatif (%RH) dalam eksperimen fisika termodinamika &amp; fluida.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-emerald-300 font-mono text-xs">Sensor BME280</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-xs">Protokol I2C</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Fisika Termodinamika</span>
+                    </div>
+                </article>
+
+                <!-- Proyek 2: Kalkulator Tagihan Listrik CLI (pln.c) -->
+                <article class="project-item glass-panel rounded-2xl p-6 flex flex-col justify-between" data-cat="iot">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs">Perangkat Lunak &amp; IoT</span>
+                            <button onclick="openSocialApp('github://github.com/Rafiamanda1', 'https://github.com/Rafiamanda1', 'GitHub')" class="text-xs font-mono text-slate-400 hover:text-emerald-400 underline">
+                                pln.c ↗
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Kalkulator Tagihan Listrik CLI (pln.c)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Aplikasi berbasis Bahasa C modular dengan fitur perhitungan tarif listrik progresif, pencarian ID pelanggan, pengurutan <em>insertion sort</em>, statistik pemakaian daya, dan ekspor laporan file otomatis.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-emerald-300 font-mono text-xs">Bahasa C</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Insertion Sort</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Ekspor Laporan</span>
+                    </div>
+                </article>
+
+                <!-- Proyek 3: Desain Sistem Logika Digital dengan VHDL -->
+                <article class="project-item glass-panel rounded-2xl p-6 flex flex-col justify-between" data-cat="hardware">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-400 font-mono text-xs">Sistem Digital &amp; Hardware</span>
+                            <span class="text-xs font-mono text-slate-400">RTL / FPGA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Desain Sistem Logika Digital dengan VHDL</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Perancangan rangkaian kombinasional dan sekuensial menggunakan kode VHDL serta simulasi sintesis bentuk gelombang pada Intel Quartus Prime.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-xs">VHDL</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Intel Quartus Prime</span>
+                    </div>
+                </article>
+
+                <!-- Proyek 4: Prototipe Pengereman Arus Eddy (Eddy Current Braking) -->
+                <article class="project-item glass-panel rounded-2xl p-6 flex flex-col justify-between" data-cat="energy">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-400 font-mono text-xs">Energi &amp; Fisika</span>
+                            <span class="text-xs font-mono text-slate-400">Elektromagnetik</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Prototipe Pengereman Arus Eddy (Eddy Current Braking)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Eksperimen fisika elektromagnetik menggunakan cakram konduktor dan medan magnet untuk analisis disipasi energi kinetik melalui prinsip induksi magnetik tanpa gesekan fisik.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-xs">Induksi Magnetik</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Prototipe Fisika</span>
+                    </div>
+                </article>
+
+                <!-- Proyek 5: Kajian Energi Panas Bumi (Geothermal) Dieng -->
+                <article class="project-item glass-panel rounded-2xl p-6 flex flex-col justify-between" data-cat="energy">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-400 font-mono text-xs">Energi &amp; Fisika</span>
+                            <span class="text-xs font-mono text-slate-400">Riset Geothermal</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Kajian Energi Panas Bumi (Geothermal) Dieng</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Analisis potensi energi bersih dan infrastruktur pembangkit panas bumi di lapangan Dieng berbasis laporan Kementerian ESDM &amp; PT Geo Dipa Energi untuk mendukung transisi energi berkelanjutan.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-cyan-300 font-mono text-xs">Geothermal</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Kementerian ESDM</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Geo Dipa Energi</span>
+                    </div>
+                </article>
+
+                <!-- Proyek 6: Pemodelan Graf Peta Wilayah Jawa Barat -->
+                <article class="project-item glass-panel rounded-2xl p-6 flex flex-col justify-between" data-cat="iot">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 font-mono text-xs">Perangkat Lunak &amp; IoT</span>
+                            <span class="text-xs font-mono text-slate-400">Matematika Diskrit</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Pemodelan Graf Peta Wilayah Jawa Barat</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Penerapan teori graf dan algoritma lintasan terpendek dalam matematika diskrit untuk memodelkan konektivitas dan optimasi jalur distribusi antar-wilayah di Jawa Barat.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-emerald-300 font-mono text-xs">Teori Graf</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300 font-mono text-xs">Optimasi Jalur</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 5: KONTAK (CONTACT) & HUB APLIKASI SOSIAL MEDIA     -->
+        <!-- ========================================================= -->
+        <section id="view-contact" class="page-view max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="mb-8">
+                <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest">04 // Terhubung Langsung</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Kontak &amp; Aplikasi Media Sosial</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    Klik tombol <span class="text-white font-semibold">Buka Aplikasi</span> untuk langsung menuju aplikasi resmi di HP-mu (otomatis terbuka di browser jika diakses lewat laptop), atau salin username dengan satu klik.
+                </p>
+            </div>
+
+            <!-- 4 Kartu Media Sosial Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <!-- Instagram (@fiikullbett_) -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 text-pink-400 font-mono text-xs font-bold">Instagram</span>
+                            <button onclick="copyUsername('@fiikullbett_', 'Instagram')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-pink-500/20 text-xs font-mono text-slate-300 hover:text-pink-300 transition-colors">
+                                Salin Username
+                            </button>
+                        </div>
+                        <div class="text-base font-bold text-white font-mono">@fiikullbett_</div>
+                        <p class="text-xs text-slate-400 mt-1.5">Keseharian, dokumentasi perjalanan &amp; aktivitas personal.</p>
+                    </div>
+                    <button onclick="openSocialApp('instagram://user?username=fiikullbett_', 'https://www.instagram.com/fiikullbett_/', 'Instagram')"
+                            class="mt-4 w-full py-2.5 px-3 rounded-xl bg-pink-500/20 hover:bg-pink-500 text-pink-300 hover:text-slate-950 font-bold text-xs transition-all">
+                        Buka Aplikasi ↗
+                    </button>
+                </div>
+
+                <!-- TikTok (@panggilfii) -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 font-mono text-xs font-bold">TikTok</span>
+                            <button onclick="copyUsername('@panggilfii', 'TikTok')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-xs font-mono text-slate-300 hover:text-cyan-300 transition-colors">
+                                Salin Username
+                            </button>
+                        </div>
+                        <div class="text-base font-bold text-white font-mono">@panggilfii</div>
+                        <p class="text-xs text-slate-400 mt-1.5">Konten video singkat, momen teknik &amp; catatan perjalanan.</p>
+                    </div>
+                    <button onclick="openSocialApp('snssdk1233://user/profile/@panggilfii', 'https://www.tiktok.com/@panggilfii', 'TikTok')"
+                            class="mt-4 w-full py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 font-bold text-xs transition-all">
+                        Buka Aplikasi ↗
+                    </button>
+                </div>
+
+                <!-- LinkedIn (rafiamanda) -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-400 font-mono text-xs font-bold">LinkedIn</span>
+                            <button onclick="copyUsername('rafiamanda', 'LinkedIn')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 text-xs font-mono text-slate-300 hover:text-sky-300 transition-colors">
+                                Salin Username
+                            </button>
+                        </div>
+                        <div class="text-base font-bold text-white font-mono">in/rafiamanda</div>
+                        <p class="text-xs text-slate-400 mt-1.5">Jejaring profesional, pencapaian &amp; karier energi terbarukan.</p>
+                    </div>
+                    <button onclick="openSocialApp('linkedin://in/rafiamanda', 'https://www.linkedin.com/in/rafiamanda/', 'LinkedIn')"
+                            class="mt-4 w-full py-2.5 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-bold text-xs transition-all">
+                        Buka Aplikasi ↗
+                    </button>
+                </div>
+
+                <!-- GitHub (Rafiamanda1) -->
+                <div class="glass-panel rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold">GitHub</span>
+                            <button onclick="copyUsername('Rafiamanda1', 'GitHub')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-emerald-500/20 text-xs font-mono text-slate-300 hover:text-emerald-300 transition-colors">
+                                Salin Username
+                            </button>
+                        </div>
+                        <div class="text-base font-bold text-white font-mono">@Rafiamanda1</div>
+                        <p class="text-xs text-slate-400 mt-1.5">Repositori kode sumber C, Python, VHDL &amp; proyek teknik.</p>
+                    </div>
+                    <button onclick="openSocialApp('github://github.com/Rafiamanda1', 'https://github.com/Rafiamanda1', 'GitHub')"
+                            class="mt-4 w-full py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-bold text-xs transition-all">
+                        Buka Aplikasi ↗
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulir Kirim Pesan Interaktif -->
+            <div class="glass-panel rounded-2xl p-6 sm:p-8 max-w-3xl">
+                <h3 class="text-xl font-bold text-white mb-1">Kirim Pesan Langsung</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mb-6">Tertarik berdiskusi seputar proyek Sistem Tenaga, IoT, atau Fisika? Tinggalkan pesan di bawah ini.</p>
+
+                <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="sender-name" class="block text-xs font-mono text-slate-300 mb-1.5">Nama Lengkap</label>
+                            <input type="text" id="sender-name" required placeholder="Masukkan nama Anda"
+                                   class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500">
+                        </div>
+                        <div>
+                            <label for="sender-email" class="block text-xs font-mono text-slate-300 mb-1.5">Alamat Email</label>
+                            <input type="email" id="sender-email" required placeholder="nama@email.com"
+                                   class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="sender-subject" class="block text-xs font-mono text-slate-300 mb-1.5">Subjek</label>
+                        <input type="text" id="sender-subject" required placeholder="Kolaborasi Proyek / Diskusi Teknis"
+                               class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500">
+                    </div>
+                    <div>
+                        <label for="sender-message" class="block text-xs font-mono text-slate-300 mb-1.5">Pesan</label>
+                        <textarea id="sender-message" rows="4" required placeholder="Tuliskan pesan Anda untuk Rafi..."
+                                  class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/10 focus:border-emerald-400 focus:outline-none text-sm text-white placeholder-slate-500"></textarea>
+                    </div>
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all">
+                        Kirim Pesan Sekarang
+                    </button>
+                </form>
+
+                <!-- Konfirmasi Pengiriman di Layar -->
+                <div id="contact-confirmation" class="hidden mt-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-sm">
+                    Terima kasih! Pesan Anda telah tercatat dan siap diteruskan kepada <strong>Rafi Amanda Wardhana</strong>.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER RINGKAS -->
+    <footer class="border-t border-white/10 bg-[#050811] py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+            <div>
+                &copy; 2026 <strong class="text-white">Rafi Amanda Wardhana</strong>. Hak cipta dilindungi.
+            </div>
+            <div class="flex flex-wrap items-center gap-4 font-mono text-xs">
+                <button onclick="openSocialApp('instagram://user?username=fiikullbett_', 'https://www.instagram.com/fiikullbett_/', 'Instagram')" class="hover:text-pink-400 transition-colors">Instagram</button>
+                <button onclick="openSocialApp('snssdk1233://user/profile/@panggilfii', 'https://www.tiktok.com/@panggilfii', 'TikTok')" class="hover:text-cyan-400 transition-colors">TikTok</button>
+                <button onclick="openSocialApp('linkedin://in/rafiamanda', 'https://www.linkedin.com/in/rafiamanda/', 'LinkedIn')" class="hover:text-sky-400 transition-colors">LinkedIn</button>
+                <button onclick="openSocialApp('github://github.com/Rafiamanda1', 'https://github.com/Rafiamanda1', 'GitHub')" class="hover:text-emerald-400 transition-colors">GitHub</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NOTIFIKASI TOAST -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 opacity-0 translate-y-4 pointer-events-none">
+        <div class="flex items-center space-x-2.5 px-4 py-3 rounded-xl bg-slate-900 border border-emerald-500/45 text-white shadow-2xl">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="toast-text" class="text-xs sm:text-sm font-medium">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // 1. Navigasi Multi-Halaman (5 Slide Terpisah)
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const targetSection = document.getElementById('view-' + pageId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-item').forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            const mobileDropdown = document.getElementById('mobile-dropdown');
+            const iconHamburger = document.getElementById('icon-hamburger');
+            const iconClose = document.getElementById('icon-close');
+            if (!mobileDropdown.classList.contains('hidden')) {
+                mobileDropdown.classList.add('hidden');
+                iconHamburger.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Menu Hamburger Mobile
+        document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+            const mobileDropdown = document.getElementById('mobile-dropdown');
+            const iconHamburger = document.getElementById('icon-hamburger');
+            const iconClose = document.getElementById('icon-close');
+            const isHidden = mobileDropdown.classList.contains('hidden');
+
+            if (isHidden) {
+                mobileDropdown.classList.remove('hidden');
+                iconHamburger.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileDropdown.classList.add('hidden');
+                iconHamburger.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        });
+
+        // 2. Mobile App Deep Linking + Fallback Otomatis ke Web
+        function openSocialApp(appUri, webUrl, platformName) {
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            showToast(`Membuka ${platformName}...`);
+
+            if (isMobile) {
+                const startTime = Date.now();
+                window.location.href = appUri;
+                setTimeout(() => {
+                    if (Date.now() - startTime < 2200) {
+                        window.open(webUrl, '_blank', 'noopener,noreferrer');
+                    }
+                }, 1400);
+            } else {
+                window.open(webUrl, '_blank', 'noopener,noreferrer');
+            }
+        }
+
+        // 3. Salin Username ke Clipboard (Kompatibel iFrame)
+        function copyUsername(username, platformName) {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = username;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(`Username ${platformName} (${username}) berhasil disalin!`);
+            } catch (err) {
+                showToast(`Username ${platformName}: ${username}`);
+            }
+
+            document.body.removeChild(tempTextarea);
+        }
+
+        // 4. Filter Kategori Proyek Interaktif (Mendukung Multi-Kategori seperti 'iot energy')
+        function filterProjects(category, clickedBtn) {
+            document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-slate-950', 'font-bold');
+                btn.classList.add('bg-white/5', 'text-slate-300', 'font-semibold');
+            });
+
+            clickedBtn.classList.remove('bg-white/5', 'text-slate-300', 'font-semibold');
+            clickedBtn.classList.add('bg-emerald-500', 'text-slate-950', 'font-bold');
+
+            document.querySelectorAll('.project-item').forEach(card => {
+                const categories = (card.getAttribute('data-cat') || '').split(/\s+/);
+                if (category === 'all' || categories.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 5. Penanganan Formulir Kontak
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const nameVal = document.getElementById('sender-name').value.trim();
+            const confirmationBox = document.getElementById('contact-confirmation');
+
+            confirmationBox.innerHTML = `Terima kasih, <strong>${nameVal}</strong>! Pesan Anda telah berhasil dicatat dan siap diteruskan kepada <strong>Rafi Amanda Wardhana</strong>.`;
+            confirmationBox.classList.remove('hidden');
+            showToast('Pesan berhasil dikirim!');
+            event.target.reset();
+        }
+
+        // 6. Helper Notifikasi Toast
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            text.textContent = msg;
+
+            box.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                box.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
